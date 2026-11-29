@@ -150,8 +150,15 @@ def taper_champ():
 
 def accepter_autorisations(essais=8):
     """Accepte les fenêtres d'autorisation d'Android (en anglais ou en français)."""
+    vides = 0
     for _ in range(essais):
         r = dump()
+        if r is None:
+            vides += 1
+            if vides > 4:
+                return
+            time.sleep(1)
+            continue
         n = None
         for mot in ["While using the app", "Pendant l'utilisation", "Allow", "Autoriser", "ALLOW", "AUTORISER", "Only this time"]:
             n = trouver(r, mot, False)
