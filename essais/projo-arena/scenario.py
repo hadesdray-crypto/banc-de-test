@@ -161,6 +161,9 @@ time.sleep(1.5)
 verifier(present("Régler en grand", True), "les cubes sont réactivés")
 
 # --- Jeux : aquarium et manette
+# le robot ne sait pas toucher les fenêtres d'autorisation d'Android : on les accorde comme le ferait la personne
+for perm in ["BLUETOOTH_SCAN", "BLUETOOTH_ADVERTISE", "BLUETOOTH_CONNECT", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "RECORD_AUDIO", "CAMERA", "READ_MEDIA_AUDIO"]:
+    adb("shell", "pm", "grant", "fr.projo.arena", "android.permission." + perm)
 remonter()
 verifier(taper("Jeux", True), "bouton « Jeux »")
 if present("Continuer", True):
