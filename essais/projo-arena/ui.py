@@ -16,12 +16,16 @@ def taille_ecran():
 
 
 def dump():
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
-    texte = adb("exec-out", "cat", "/sdcard/ui.xml")
-    try:
-        return ET.fromstring(texte[texte.index("<"):])
-    except Exception:
-        return None
+    # l'aperçu animé empêche parfois le robot de lire l'écran du premier coup : on réessaie
+    for essai in range(4):
+        adb("shell", "rm", "-f", "/sdcard/ui.xml")
+        sortie = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        texte = adb("exec-out", "cat", "/sdcard/ui.xml")
+        try:
+            return ET.fromstring(texte[texte.index("<"):])
+        except Exception:
+            time.sleep(0.8)
+    return None
 
 
 def centre(bounds):
@@ -40,12 +44,22 @@ def trouver(racine, texte, exact=False):
     return None
 
 
-def present(texte, exact=False):
-    return trouver(dump(), texte, exact) is not None
+def present(texte, exact=False, essais=3):
+    for i in range(essais):
+        if trouver(dump(), texte, exact) is not None:
+            return True
+        if i < essais - 1:
+            time.sleep(0.9)
+    return False
 
 
 def taper(texte, exact=False):
     n = trouver(dump(), texte, exact)
+    for _ in range(2):
+        if n is not None:
+            break
+        time.sleep(0.9)
+        n = trouver(dump(), texte, exact)
     if n is None:
         return False
     x, y = centre(n.get("bounds"))
