@@ -35,7 +35,7 @@ for _ in range(3):
 time.sleep(1)
 capture("01_accueil" + suffixe)
 verifier(present("projecteur", False) or present("Projecteur", False), "l'accueil affiche l'état du projecteur")
-for nom in ["Déformer", "Cadrer l'image", "Contour", "Annuler", "Plein écran", "Profils", "Jeux"]:
+for nom in ["Déformer", "Cadrer", "Contour", "Annuler", "Plein écran", "Profils", "Jeux"]:
     verifier(present(nom, True), "bouton « " + nom + " » visible sous l'aperçu")
 for nom in ["Images", "Forme", "Cubes 3D", "Visages", "Projecteur"]:
     verifier(present(nom, True), "onglet « " + nom + " » visible")
@@ -50,7 +50,7 @@ verifier(defiler_jusqua("Cubes 3D"), "l'aide parle des cubes 3D")
 retour()
 
 # --- Outils sous l'aperçu
-for nom in ["Cadrer l'image", "Contour", "Déformer"]:
+for nom in ["Cadrer", "Contour", "Déformer"]:
     verifier(taper(nom, True), "outil « " + nom + " »")
 verifier(taper("Profils", True) and present("Enregistrer le réglage actuel", True), "« Profils » ouvre le menu des profils")
 taper("Enregistrer le réglage actuel", True)
@@ -58,7 +58,7 @@ taper_champ()
 adb("shell", "input", "text", "essai")
 verifier(taper("Enregistrer", True), "profil « essai » enregistré")
 verifier(taper("Profils", True) and taper("Charger ou supprimer", True) and present("essai", True), "le profil « essai » est dans la liste")
-retour(); retour()
+verifier(taper("Retour", True) and not present("Quel profil", False), "« Retour » ferme la liste des profils")
 verifier(taper("Annuler", True), "bouton « Annuler »")
 
 # --- Images : Noël en premier

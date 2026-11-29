@@ -80,6 +80,8 @@ def capture(nom):
     """Capture d'écran rangée dans le dossier des résultats."""
     import os
     dossier = os.environ.get("SORTIE", "captures")
+    adb("shell", "cmd", "statusbar", "collapse")
+    time.sleep(0.5)
     os.makedirs(dossier, exist_ok=True)
     r = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True)
     with open(os.path.join(dossier, nom + ".png"), "wb") as f:
