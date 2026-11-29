@@ -95,25 +95,25 @@ capture("20_forme" + suffixe)
 # --- Cubes 3D
 verifier(onglet("Cubes 3D"), "onglet « Cubes 3D »")
 capture("30_cubes_vide" + suffixe)
-verifier(defiler_jusqua("Ajouter un cube à la main") and taper("Ajouter un cube à la main"), "bouton « Ajouter un cube à la main »")
-verifier(taper("Vu de coin (3 faces)", True), "choix « Vu de coin »")
+verifier(defiler_jusqua("Ajouter une forme") and taper("Ajouter une forme"), "bouton « Ajouter une forme »")
+verifier(taper("Cube vu de coin (3 faces)", True), "choix « Cube vu de coin »")
 time.sleep(1.5)
 capture("31_cube_ajoute" + suffixe)
 verifier(present("Faces en couleur", False) and present("Régler en grand", True), "outils des cubes sous l'aperçu")
 # tirer un coin du cube dans l'aperçu (glisser depuis le haut du cube)
 apercu = bornes("Faces en couleur", False)
-for nom2 in ["Vu de face (dessus + devant)", "Une seule face"]:
-    if defiler_jusqua("Ajouter un cube à la main") and taper("Ajouter un cube à la main"):
+for nom2 in ["Pavé couché (boîte plate)", "Cylindre (boîte ronde, pot)", "Cône (sapin en papier)", "Pyramide"]:
+    if defiler_jusqua("Ajouter une forme") and taper("Ajouter une forme"):
         verifier(taper(nom2, True), "cube ajouté : « " + nom2 + " »")
 time.sleep(1)
 verifier(taper("Faces en couleur : oui", True) or taper("Faces en couleur : non", True), "bascule « Faces en couleur »")
-habillages = ["Paquet cadeau", "Cadeau magique", "Père Noël", "Bonhomme de neige", "Renne", "Lutin", "Lanterne", "Sapin",
+habillages = ["Bois", "Or", "Brique", "Paquet cadeau", "Cadeau magique", "Père Noël", "Bonhomme de neige", "Renne", "Lutin", "Lanterne", "Sapin",
               "Glace", "Aquarium", "Feu", "Arc-en-ciel", "Ciel étoilé", "Dé", "Lettre", "Éteint"]
 remonter()
 for i, nom in enumerate(habillages):
     ok = defiler_jusqua(nom) and taper(nom, True)
     verifier(ok, "habillage « " + nom + " »")
-    if i in (0, 2, 4, 13):
+    if i in (0, 3, 5, 16):
         time.sleep(1)
         capture("32_habillage_" + str(i) + suffixe)
 verifier(defiler_jusqua("Lettre") and taper("Lettre", True), "habillage « Lettre » de nouveau")
@@ -129,8 +129,8 @@ capture("33_lettres" + suffixe)
 verifier(defiler_jusqua("Dé") and taper("Dé", True), "habillage « Dé »")
 verifier(defiler_jusqua("Lancer les dés") and taper("Lancer les dés"), "bouton « Lancer les dés »")
 verifier(defiler_jusqua("Habillages au hasard") and taper("Habillages au hasard"), "bouton « Habillages au hasard »")
-verifier(defiler_jusqua("Changer la vue") and taper("Changer la vue"), "bouton « Changer la vue »")
-verifier(taper("Deux côtés", True), "vue « Deux côtés »")
+verifier(defiler_jusqua("Changer la forme") and taper("Changer la forme"), "bouton « Changer la forme »")
+verifier(taper("Pavé debout (colonne)", True), "forme « Pavé debout »")
 verifier(defiler_jusqua("Dupliquer ce cube") and taper("Dupliquer ce cube"), "bouton « Dupliquer ce cube »")
 verifier(defiler_jusqua("Supprimer ce cube") and taper("Supprimer ce cube"), "bouton « Supprimer ce cube »")
 verifier(defiler_jusqua("Marge sur les bords"), "curseur « Marge sur les bords »")
@@ -159,6 +159,44 @@ verifier(present("Déformer", True), "les outils de forme reviennent")
 verifier(onglet("Cubes 3D") and defiler_jusqua("Habiller les cubes") and taper("Habiller les cubes"), "réactiver les cubes")
 time.sleep(1.5)
 verifier(present("Régler en grand", True), "les cubes sont réactivés")
+
+# --- Jeux : aquarium et manette
+remonter()
+verifier(taper("Jeux", True), "bouton « Jeux »")
+if present("Continuer", True):
+    taper("Continuer", True)
+    time.sleep(2)
+    for _ in range(3):
+        if present("Autoriser", False) or present("Allow", False) or present("ALLOW", False):
+            taper("Allow", False) or taper("Autoriser", False)
+    time.sleep(1)
+verifier(present("Quel jeu", False), "menu « Quel jeu ? »")
+verifier(taper("Aquarium : nourrir", False), "jeu « Aquarium (ce téléphone vise) »")
+time.sleep(3)
+for _ in range(4):
+    taper_coord(0.5, 0.5)
+time.sleep(2)
+for _ in range(3):
+    taper_coord(0.5, 0.5)
+time.sleep(4)
+capture("70_aquarium" + suffixe)
+retour()
+time.sleep(1)
+verifier(present("Jeu en pause", False), "flèche retour : menu de pause du jeu")
+verifier(taper("Quitter le jeu", True), "« Quitter le jeu »")
+time.sleep(1)
+verifier(taper("Jeux", True) and taper("Aquarium avec la caméra", False), "aquarium avec la caméra (pas de caméra ici : pas de plantage)")
+time.sleep(4)
+capture("71_aquarium_camera" + suffixe)
+retour()
+time.sleep(1)
+taper("Quitter le jeu", True)
+time.sleep(1)
+verifier(taper("Jeux", True) and taper("devient une manette", False), "« Ce téléphone devient une manette »")
+time.sleep(3)
+capture("72_manette" + suffixe)
+verifier(present("NOURRIR", True), "la manette affiche le bouton NOURRIR")
+verifier(taper("Arrêter la manette", True), "« Arrêter la manette »")
 
 # --- Visages
 verifier(onglet("Visages"), "onglet « Visages »")
