@@ -132,3 +132,20 @@ def taper_champ():
             time.sleep(0.8)
             return True
     return False
+
+
+def accepter_autorisations(essais=8):
+    """Accepte les fenêtres d'autorisation d'Android (en anglais ou en français)."""
+    for _ in range(essais):
+        r = dump()
+        n = None
+        for mot in ["While using the app", "Pendant l'utilisation", "Allow", "Autoriser", "ALLOW", "AUTORISER", "Only this time"]:
+            n = trouver(r, mot, False)
+            if n is not None and "Don" not in (n.get("text") or "") and "Ne pas" not in (n.get("text") or ""):
+                break
+            n = None
+        if n is None:
+            return
+        x, y = centre(n.get("bounds"))
+        adb("shell", "input", "tap", str(x), str(y))
+        time.sleep(1.2)

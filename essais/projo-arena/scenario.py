@@ -3,7 +3,7 @@ import sys
 import time
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from ui import taper_champ, adb, bornes, capture, defiler_jusqua, present, remonter, retour, taper, taper_coord, glisser, trouver, dump  # noqa: E402
+from ui import accepter_autorisations, taper_champ, adb, bornes, capture, defiler_jusqua, present, remonter, retour, taper, taper_coord, glisser, trouver, dump  # noqa: E402
 
 echecs = []
 suffixe = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -166,13 +166,13 @@ verifier(taper("Jeux", True), "bouton « Jeux »")
 if present("Continuer", True):
     taper("Continuer", True)
     time.sleep(2)
-    for _ in range(3):
-        if present("Autoriser", False) or present("Allow", False) or present("ALLOW", False):
-            taper("Allow", False) or taper("Autoriser", False)
+    accepter_autorisations(12)
     time.sleep(1)
 verifier(present("Quel jeu", False), "menu « Quel jeu ? »")
 verifier(taper("Aquarium : nourrir", False), "jeu « Aquarium (ce téléphone vise) »")
-time.sleep(3)
+time.sleep(2)
+accepter_autorisations()
+time.sleep(2)
 for _ in range(4):
     taper_coord(0.5, 0.5)
 time.sleep(2)
@@ -186,14 +186,21 @@ verifier(present("Jeu en pause", False), "flèche retour : menu de pause du jeu"
 verifier(taper("Quitter le jeu", True), "« Quitter le jeu »")
 time.sleep(1)
 verifier(taper("Jeux", True) and taper("Aquarium avec la caméra", False), "aquarium avec la caméra (pas de caméra ici : pas de plantage)")
-time.sleep(4)
+time.sleep(2)
+accepter_autorisations()
+time.sleep(3)
+if present("Quel jeu", False) or present("Jeux", True) and not present("Repas", False):
+    taper("Jeux", True) and taper("Aquarium avec la caméra", False)
+    time.sleep(4)
 capture("71_aquarium_camera" + suffixe)
 retour()
 time.sleep(1)
 taper("Quitter le jeu", True)
 time.sleep(1)
 verifier(taper("Jeux", True) and taper("devient une manette", False), "« Ce téléphone devient une manette »")
-time.sleep(3)
+time.sleep(2)
+accepter_autorisations()
+time.sleep(2)
 capture("72_manette" + suffixe)
 verifier(present("NOURRIR", True), "la manette affiche le bouton NOURRIR")
 verifier(taper("Arrêter la manette", True), "« Arrêter la manette »")
