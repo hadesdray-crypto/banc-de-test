@@ -107,13 +107,13 @@ for nom2 in ["Pavé couché (boîte plate)", "Cylindre (boîte ronde, pot)", "C�
         verifier(taper(nom2, True), "cube ajouté : « " + nom2 + " »")
 time.sleep(1)
 verifier(taper("Faces en couleur : oui", True) or taper("Faces en couleur : non", True), "bascule « Faces en couleur »")
-habillages = ["Bois", "Or", "Brique", "Paquet cadeau", "Cadeau magique", "Père Noël", "Bonhomme de neige", "Renne", "Lutin", "Lanterne", "Sapin",
+habillages = ["Vivarium", "Cadeau rayé", "Cadeau écossais", "Bois", "Or", "Paquet cadeau", "Cadeau magique", "Père Noël", "Bonhomme de neige", "Renne", "Lutin", "Lanterne", "Sapin",
               "Glace", "Aquarium", "Feu", "Arc-en-ciel", "Ciel étoilé", "Dé", "Lettre", "Éteint"]
 remonter()
 for i, nom in enumerate(habillages):
     ok = defiler_jusqua(nom) and taper(nom, True)
     verifier(ok, "habillage « " + nom + " »")
-    if i in (0, 3, 5, 16):
+    if i in (0, 1, 6, 19):
         time.sleep(1)
         capture("32_habillage_" + str(i) + suffixe)
 verifier(defiler_jusqua("Lettre") and taper("Lettre", True), "habillage « Lettre » de nouveau")
