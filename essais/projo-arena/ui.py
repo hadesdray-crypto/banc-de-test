@@ -59,13 +59,20 @@ def retour():
     time.sleep(1.2)
 
 
-def defiler_jusqua(texte, essais=8):
+def defiler_jusqua(texte, essais=10):
+    """Cherche le texte dans la page : d'abord là où on est, puis depuis le haut en descendant doucement."""
     l, h = taille_ecran()
+    if present(texte):
+        return True
+    for _ in range(4):
+        adb("shell", "input", "swipe", str(l // 2), str(int(h * 0.62)), str(l // 2), str(int(h * 0.92)), "250")
+    time.sleep(1.5)
     for _ in range(essais):
         if present(texte):
             return True
-        adb("shell", "input", "swipe", str(l // 2), str(int(h * 0.85)), str(l // 2), str(int(h * 0.45)), "300")
-        time.sleep(0.8)
+        # glissement lent : pas d'élan, la page s'arrête net (sinon le toucher suivant ne ferait que l'arrêter)
+        adb("shell", "input", "swipe", str(l // 2), str(int(h * 0.88)), str(l // 2), str(int(h * 0.68)), "900")
+        time.sleep(1.2)
     return present(texte)
 
 

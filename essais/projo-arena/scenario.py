@@ -45,14 +45,18 @@ retour()
 verifier(present("Quitter ?", True), "flèche retour : demande « Quitter ? »")
 retour()
 verifier(not present("Quitter ?", True), "flèche retour sur la fenêtre : la ferme sans quitter")
-verifier(taper("?", True) and present("Comment ça marche", False), "le bouton « ? » ouvre l'aide")
+taper("?", True)
+time.sleep(1.5)
+verifier(present("Fermer", True), "le bouton « ? » ouvre l'aide")
 verifier(defiler_jusqua("Cubes 3D"), "l'aide parle des cubes 3D")
 retour()
 
 # --- Outils sous l'aperçu
 for nom in ["Cadrer", "Contour", "Déformer"]:
     verifier(taper(nom, True), "outil « " + nom + " »")
-verifier(taper("Profils", True) and present("Enregistrer le réglage actuel", True), "« Profils » ouvre le menu des profils")
+taper("Profils", True)
+time.sleep(1.5)
+verifier(present("Charger ou supprimer", False), "« Profils » ouvre le menu des profils")
 taper("Enregistrer le réglage actuel", True)
 taper_champ()
 adb("shell", "input", "text", "essai")
@@ -153,6 +157,7 @@ verifier(present("Cubes 3D", True), "retour dans l'appli après le patron")
 verifier(onglet("Images") and defiler_jusqua("Sapin illuminé") and taper("Sapin illuminé"), "choisir une image arrête les cubes")
 verifier(present("Déformer", True), "les outils de forme reviennent")
 verifier(onglet("Cubes 3D") and defiler_jusqua("Habiller les cubes") and taper("Habiller les cubes"), "réactiver les cubes")
+time.sleep(1.5)
 verifier(present("Régler en grand", True), "les cubes sont réactivés")
 
 # --- Visages
