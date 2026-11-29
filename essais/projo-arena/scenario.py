@@ -1,0 +1,184 @@
+"""Parcours complet de Projo Arena 1.32 sur téléphone virtuel : chaque bouton, chaque onglet, Noël et cubes 3D."""
+import sys
+import time
+
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from ui import taper_champ, adb, bornes, capture, defiler_jusqua, present, remonter, retour, taper, taper_coord, glisser, trouver, dump  # noqa: E402
+
+echecs = []
+suffixe = sys.argv[1] if len(sys.argv) > 1 else ""
+
+
+def verifier(condition, message):
+    print(("OK      " if condition else "ECHEC   ") + message, flush=True)
+    if not condition:
+        echecs.append(message)
+        capture("echec_" + str(len(echecs)) + suffixe)
+
+
+def relancer():
+    adb("shell", "am", "force-stop", "fr.projo.arena")
+    adb("shell", "am", "start", "-W", "-n", "fr.projo.arena/.MainActivity")
+    time.sleep(4)
+
+
+def onglet(nom):
+    remonter()
+    return taper(nom, True)
+
+
+relancer()
+# première ouverture : la recherche du projecteur peut s'afficher, on la ferme
+for _ in range(3):
+    if present("Fermer", True):
+        taper("Fermer", True)
+time.sleep(1)
+capture("01_accueil" + suffixe)
+verifier(present("projecteur", False) or present("Projecteur", False), "l'accueil affiche l'état du projecteur")
+for nom in ["Déformer", "Cadrer l'image", "Contour", "Annuler", "Plein écran", "Profils", "Jeux"]:
+    verifier(present(nom, True), "bouton « " + nom + " » visible sous l'aperçu")
+for nom in ["Images", "Forme", "Cubes 3D", "Visages", "Projecteur"]:
+    verifier(present(nom, True), "onglet « " + nom + " » visible")
+
+# --- Flèche retour et aide
+retour()
+verifier(present("Quitter ?", True), "flèche retour : demande « Quitter ? »")
+retour()
+verifier(not present("Quitter ?", True), "flèche retour sur la fenêtre : la ferme sans quitter")
+verifier(taper("?", True) and present("Comment ça marche", False), "le bouton « ? » ouvre l'aide")
+verifier(defiler_jusqua("Cubes 3D"), "l'aide parle des cubes 3D")
+retour()
+
+# --- Outils sous l'aperçu
+for nom in ["Cadrer l'image", "Contour", "Déformer"]:
+    verifier(taper(nom, True), "outil « " + nom + " »")
+verifier(taper("Profils", True) and present("Enregistrer le réglage actuel", True), "« Profils » ouvre le menu des profils")
+taper("Enregistrer le réglage actuel", True)
+taper_champ()
+adb("shell", "input", "text", "essai")
+verifier(taper("Enregistrer", True), "profil « essai » enregistré")
+verifier(taper("Profils", True) and taper("Charger ou supprimer", True) and present("essai", True), "le profil « essai » est dans la liste")
+retour(); retour()
+verifier(taper("Annuler", True), "bouton « Annuler »")
+
+# --- Images : Noël en premier
+verifier(onglet("Images"), "onglet « Images »")
+verifier(present("Noël", True), "la section Noël est en haut de l'onglet Images")
+noel = ["Neige qui tombe", "Père Noël en traîneau", "Sapin illuminé", "Guirlandes lumineuses", "Bonhomme de neige",
+        "Ombre du Père Noël", "Joyeux Noël", "Pluie de cadeaux", "Cheminée", "Spectacle de Noël"]
+for i, nom in enumerate(noel):
+    ok = defiler_jusqua(nom) and taper(nom)
+    verifier(ok, "décor de Noël « " + nom + " » choisi")
+    time.sleep(1.5)
+    if i in (1, 2, 5, 9):
+        capture("10_noel_" + str(i) + suffixe)
+for nom in ["Feu", "Aquarium", "Globe", "Cube 3D", "Repère"]:
+    verifier(defiler_jusqua(nom) and taper(nom), "image « " + nom + " » choisie")
+verifier(defiler_jusqua("Recentrer") and taper("Recentrer"), "bouton « Recentrer l'image »")
+
+# --- Forme (avec la ligne lumineuse)
+verifier(onglet("Forme"), "onglet « Forme »")
+for nom in ["Porte", "Rond", "Carré"]:
+    verifier(defiler_jusqua(nom) and taper(nom, True), "forme « " + nom + " » choisie")
+for nom in ["25 points", "9 points"]:
+    verifier(defiler_jusqua(nom) and taper(nom), "finesse « " + nom + " »")
+verifier(defiler_jusqua("Ligne horizontale") and taper("Ligne horizontale"), "ligne lumineuse horizontale")
+verifier(taper("Aucune ligne"), "aucune ligne")
+verifier(defiler_jusqua("Ajouter des zones") and taper("Ajouter des zones"), "fenêtre des zones sans projection")
+retour()
+capture("20_forme" + suffixe)
+
+# --- Cubes 3D
+verifier(onglet("Cubes 3D"), "onglet « Cubes 3D »")
+capture("30_cubes_vide" + suffixe)
+verifier(defiler_jusqua("Ajouter un cube à la main") and taper("Ajouter un cube à la main"), "bouton « Ajouter un cube à la main »")
+verifier(taper("Vu de coin (3 faces)", True), "choix « Vu de coin »")
+time.sleep(1.5)
+capture("31_cube_ajoute" + suffixe)
+verifier(present("Faces en couleur", False) and present("Régler en grand", True), "outils des cubes sous l'aperçu")
+# tirer un coin du cube dans l'aperçu (glisser depuis le haut du cube)
+apercu = bornes("Faces en couleur", False)
+for nom2 in ["Vu de face (dessus + devant)", "Une seule face"]:
+    if defiler_jusqua("Ajouter un cube à la main") and taper("Ajouter un cube à la main"):
+        verifier(taper(nom2, True), "cube ajouté : « " + nom2 + " »")
+time.sleep(1)
+verifier(taper("Faces en couleur : oui", True) or taper("Faces en couleur : non", True), "bascule « Faces en couleur »")
+habillages = ["Paquet cadeau", "Cadeau magique", "Père Noël", "Bonhomme de neige", "Renne", "Lutin", "Lanterne", "Sapin",
+              "Glace", "Aquarium", "Feu", "Arc-en-ciel", "Ciel étoilé", "Dé", "Lettre", "Éteint"]
+remonter()
+for i, nom in enumerate(habillages):
+    ok = defiler_jusqua(nom) and taper(nom, True)
+    verifier(ok, "habillage « " + nom + " »")
+    if i in (0, 2, 4, 13):
+        time.sleep(1)
+        capture("32_habillage_" + str(i) + suffixe)
+verifier(defiler_jusqua("Lettre") and taper("Lettre", True), "habillage « Lettre » de nouveau")
+verifier(defiler_jusqua("Écrire un mot") and taper("Écrire un mot"), "bouton « Écrire un mot »")
+taper_champ()
+adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+for _ in range(8):
+    adb("shell", "input", "keyevent", "KEYCODE_DEL")
+adb("shell", "input", "text", "NOE")
+verifier(taper("Écrire", True), "mot écrit sur les cubes")
+time.sleep(1)
+capture("33_lettres" + suffixe)
+verifier(defiler_jusqua("Dé") and taper("Dé", True), "habillage « Dé »")
+verifier(defiler_jusqua("Lancer les dés") and taper("Lancer les dés"), "bouton « Lancer les dés »")
+verifier(defiler_jusqua("Habillages au hasard") and taper("Habillages au hasard"), "bouton « Habillages au hasard »")
+verifier(defiler_jusqua("Changer la vue") and taper("Changer la vue"), "bouton « Changer la vue »")
+verifier(taper("Deux côtés", True), "vue « Deux côtés »")
+verifier(defiler_jusqua("Dupliquer ce cube") and taper("Dupliquer ce cube"), "bouton « Dupliquer ce cube »")
+verifier(defiler_jusqua("Supprimer ce cube") and taper("Supprimer ce cube"), "bouton « Supprimer ce cube »")
+verifier(defiler_jusqua("Marge sur les bords"), "curseur « Marge sur les bords »")
+remonter()
+verifier(taper("Régler en grand", True), "« Régler en grand » s'ouvre")
+time.sleep(1.5)
+capture("34_regler_en_grand" + suffixe)
+verifier(taper("Ajouter un cube", True), "ajout d'un cube dans le grand écran")
+verifier(taper("Fermer", True), "« Fermer » quitte le grand écran")
+verifier(onglet("Cubes 3D") and defiler_jusqua("Avec une photo") and taper("Avec une photo"), "bouton « Avec une photo »")
+time.sleep(1)
+capture("35_photo_explication" + suffixe)
+verifier(present("Prendre la photo", True), "la fenêtre propose « Prendre la photo »")
+verifier(taper("Retour", True), "« Retour » ferme la fenêtre de la photo")
+verifier(defiler_jusqua("Patron à imprimer") and taper("Patron à imprimer"), "bouton « Patron à imprimer »")
+time.sleep(2)
+capture("36_patron" + suffixe)
+retour()
+time.sleep(1)
+if not present("Cubes 3D", True):
+    retour()
+verifier(present("Cubes 3D", True), "retour dans l'appli après le patron")
+# revenir à une image arrête les cubes
+verifier(onglet("Images") and defiler_jusqua("Sapin illuminé") and taper("Sapin illuminé"), "choisir une image arrête les cubes")
+verifier(present("Déformer", True), "les outils de forme reviennent")
+verifier(onglet("Cubes 3D") and defiler_jusqua("Habiller les cubes") and taper("Habiller les cubes"), "réactiver les cubes")
+verifier(present("Régler en grand", True), "les cubes sont réactivés")
+
+# --- Visages
+verifier(onglet("Visages"), "onglet « Visages »")
+verifier(present("Oreilles"), "réglages du visage présents")
+
+# --- Projecteur
+verifier(onglet("Projecteur"), "onglet « Projecteur »")
+verifier(defiler_jusqua("Vérifier maintenant"), "section « Mises à jour » avec « Vérifier maintenant »")
+verifier(present("Version installée", False), "la version installée est affichée")
+verifier(defiler_jusqua("Plein écran sur le téléphone") and taper("Plein écran sur le téléphone"), "bouton « Plein écran »")
+time.sleep(1)
+capture("40_plein_ecran" + suffixe)
+retour()
+time.sleep(1)
+verifier(not present("Quitter ?", True), "la flèche retour sort du plein écran")
+verifier(defiler_jusqua("Quitter") and taper("Quitter", True) and taper("Rester", True), "« Quitter » puis « Rester »")
+
+# --- Annuler revient en arrière
+remonter()
+verifier(taper("Annuler", True), "« Annuler » après le parcours")
+
+journal = adb("logcat", "-d", "-b", "crash")
+verifier("FATAL EXCEPTION" not in journal, "aucun plantage pendant le parcours")
+if "FATAL EXCEPTION" in journal:
+    print(journal[-4000:])
+capture("99_fin" + suffixe)
+print("\nRésultat : " + ("TOUT PASSE" if not echecs else str(len(echecs)) + " échec(s)"))
+sys.exit(1 if echecs else 0)

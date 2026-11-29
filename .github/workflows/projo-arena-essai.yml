@@ -1,0 +1,62 @@
+name: Essai Projo Arena (téléphones virtuels)
+
+# Lancé quand Claude envoie une version à essayer dans essais/projo-arena (branche essai-projo-arena).
+on:
+  push:
+    branches: [essai-projo-arena]
+    paths: ["essais/projo-arena/**", ".github/workflows/projo-arena-essai.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: android14-telephone, api: 34, profile: pixel_5, ram: 4096, opts: "-gpu angle_indirect" }
+          - { nom: android11-petit-telephone, api: 30, profile: "Nexus 5", ram: 1536, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
+          - { nom: android15-tablette, api: 35, profile: pixel_c, ram: 4096, opts: "-gpu angle_indirect" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils du robot
+        run: pip install --break-system-packages pillow || pip install pillow
+      - name: Accélération matérielle (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Image Android (nouvelles tentatives si le réseau coupe)
+        run: |
+          set +e
+          for i in 1 2 3 4 5; do
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "system-images;android-${{ matrix.api }};google_apis;x86_64" && exit 0
+            sleep 20
+          done
+          exit 1
+      - name: Essai sur ${{ matrix.nom }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          ram-size: ${{ matrix.ram }}M
+          disable-animations: true
+          emulator-options: -no-window ${{ matrix.opts }} -noaudio -no-boot-anim -no-snapshot -camera-back none
+          heap-size: 576M
+          disk-size: 6G
+          script: bash essais/projo-arena/emulateur.sh essais/projo-arena/projo-arena.apk sortie/${{ matrix.nom }} 2>&1 | tee sortie-${{ matrix.nom }}.txt
+      - name: Publier les résultats (branche resultats-projo-arena-${{ matrix.nom }})
+        if: always()
+        run: |
+          mkdir -p sortie/${{ matrix.nom }}
+          cp sortie-${{ matrix.nom }}.txt sortie/${{ matrix.nom }}/journal.txt 2>/dev/null || true
+          cd sortie/${{ matrix.nom }}
+          for f in *.png; do [ -f "$f" ] && python3 -c "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB');im.thumbnail((720,1600));im.save(sys.argv[1][:-4]+'.jpg',quality=80)" "$f" && rm "$f"; done 2>/dev/null || true
+          git init -q -b r && git config user.name "banc-de-test" && git config user.email "banc-de-test@users.noreply.github.com"
+          git add -A && git commit -qm "Résultats ${{ matrix.nom }} ($GITHUB_SHA)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "r:resultats-projo-arena-${{ matrix.nom }}"

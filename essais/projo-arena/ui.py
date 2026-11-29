@@ -1,0 +1,120 @@
+"""Petits outils pour piloter l'appli sur un téléphone virtuel, comme le ferait une personne."""
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+
+def adb(*args):
+    r = subprocess.run(["adb"] + list(args), capture_output=True, text=True)
+    return r.stdout
+
+
+def taille_ecran():
+    m = re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size"))
+    return (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
+
+
+def dump():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    texte = adb("exec-out", "cat", "/sdcard/ui.xml")
+    try:
+        return ET.fromstring(texte[texte.index("<"):])
+    except Exception:
+        return None
+
+
+def centre(bounds):
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds)
+    x1, y1, x2, y2 = map(int, m.groups())
+    return (x1 + x2) // 2, (y1 + y2) // 2
+
+
+def trouver(racine, texte, exact=False):
+    if racine is None:
+        return None
+    for n in racine.iter("node"):
+        t = n.get("text") or ""
+        if (t.lower() == texte.lower()) if exact else (texte.lower() in t.lower()):
+            return n
+    return None
+
+
+def present(texte, exact=False):
+    return trouver(dump(), texte, exact) is not None
+
+
+def taper(texte, exact=False):
+    n = trouver(dump(), texte, exact)
+    if n is None:
+        return False
+    x, y = centre(n.get("bounds"))
+    adb("shell", "input", "tap", str(x), str(y))
+    time.sleep(1.2)
+    return True
+
+
+def retour():
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1.2)
+
+
+def defiler_jusqua(texte, essais=8):
+    l, h = taille_ecran()
+    for _ in range(essais):
+        if present(texte):
+            return True
+        adb("shell", "input", "swipe", str(l // 2), str(int(h * 0.85)), str(l // 2), str(int(h * 0.45)), "300")
+        time.sleep(0.8)
+    return present(texte)
+
+
+def remonter():
+    l, h = taille_ecran()
+    for _ in range(6):
+        adb("shell", "input", "swipe", str(l // 2), str(int(h * 0.45)), str(l // 2), str(int(h * 0.9)), "250")
+    time.sleep(0.8)
+
+
+def capture(nom):
+    """Capture d'écran rangée dans le dossier des résultats."""
+    import os
+    dossier = os.environ.get("SORTIE", "captures")
+    os.makedirs(dossier, exist_ok=True)
+    r = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True)
+    with open(os.path.join(dossier, nom + ".png"), "wb") as f:
+        f.write(r.stdout)
+
+
+def taper_coord(fx, fy):
+    """Touche un point de l'écran donné en fractions (0 à 1)."""
+    l, h = taille_ecran()
+    adb("shell", "input", "tap", str(int(l * fx)), str(int(h * fy)))
+    time.sleep(1.0)
+
+
+def glisser(x1, y1, x2, y2, ms=600):
+    adb("shell", "input", "swipe", str(int(x1)), str(int(y1)), str(int(x2)), str(int(y2)), str(ms))
+    time.sleep(0.8)
+
+
+def bornes(texte, exact=False):
+    n = trouver(dump(), texte, exact)
+    if n is None:
+        return None
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds"))
+    return tuple(map(int, m.groups()))
+
+
+def taper_champ():
+    """Touche la zone de saisie de la fenêtre ouverte."""
+    r = dump()
+    if r is None:
+        return False
+    for n in r.iter("node"):
+        if n.get("class") == "android.widget.EditText":
+            x, y = centre(n.get("bounds"))
+            adb("shell", "input", "tap", str(x), str(y))
+            time.sleep(0.8)
+            return True
+    return False
