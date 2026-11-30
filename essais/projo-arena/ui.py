@@ -24,6 +24,7 @@ def dump():
         try:
             return ET.fromstring(texte[texte.index("<"):])
         except Exception:
+            print("    (lecture de l'écran ratée : " + str(sortie).strip()[:120] + ")", flush=True)
             time.sleep(0.8)
     return None
 
