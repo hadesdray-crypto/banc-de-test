@@ -74,7 +74,7 @@ def retour():
     time.sleep(1.2)
 
 
-def defiler_jusqua(texte, essais=10):
+def defiler_jusqua(texte, essais=28):
     """Cherche le texte dans la page : d'abord là où on est, puis depuis le haut en descendant doucement."""
     l, h = taille_ecran()
     if present(texte):
