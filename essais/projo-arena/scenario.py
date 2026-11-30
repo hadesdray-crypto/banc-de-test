@@ -1,4 +1,4 @@
-"""Parcours complet de Projo Arena 1.32 sur téléphone virtuel : chaque bouton, chaque onglet, Noël et cubes 3D."""
+"""Parcours complet de Projo Arena 1.35 sur téléphone virtuel : chaque bouton, chaque onglet, Noël et cubes 3D."""
 import sys
 import time
 
@@ -35,7 +35,7 @@ for _ in range(3):
 time.sleep(1)
 capture("01_accueil" + suffixe)
 verifier(present("projecteur", False) or present("Projecteur", False), "l'accueil affiche l'état du projecteur")
-for nom in ["Déformer", "Cadrer", "Contour", "Annuler", "Plein écran", "Profils", "Jeux"]:
+for nom in ["Déformer", "Cadrer", "Contour", "Annuler", "Plein écran", "Soirées", "Jeux"]:
     verifier(present(nom, True), "bouton « " + nom + " » visible sous l'aperçu")
 for nom in ["Images", "Forme", "Cubes 3D", "Visages", "Projecteur"]:
     verifier(present(nom, True), "onglet « " + nom + " » visible")
@@ -54,20 +54,33 @@ retour()
 # --- Outils sous l'aperçu
 for nom in ["Cadrer", "Contour", "Déformer"]:
     verifier(taper(nom, True), "outil « " + nom + " »")
-taper("Profils", True)
+taper("Soirées", True)
 time.sleep(1.5)
-verifier(present("Charger ou supprimer", False), "« Profils » ouvre le menu des profils")
-taper("Enregistrer le réglage actuel", True)
+verifier(present("Charger ou supprimer", False), "« Soirées » ouvre le menu des soirées")
+taper("Enregistrer la soirée", True)
+time.sleep(1)
+verifier(present("Démarrer en plein écran", True) and present("Lancer l'aquarium", True) and present("Musique de Noël", True), "la soirée propose plein écran, aquarium, musique")
+taper("Démarrer en plein écran", True)
 taper_champ()
 adb("shell", "input", "text", "essai")
-verifier(taper("Enregistrer", True), "profil « essai » enregistré")
-verifier(taper("Profils", True) and taper("Charger ou supprimer", True) and present("essai", True), "le profil « essai » est dans la liste")
-verifier(taper("Retour", True) and not present("Quel profil", False), "« Retour » ferme la liste des profils")
+verifier(taper("Enregistrer", True), "soirée « essai » enregistrée")
+verifier(taper("Soirées", True) and taper("Charger ou supprimer", True) and present("essai", True), "la soirée « essai » est dans la liste")
+verifier(taper("essai", True) and taper("Lancer", True), "la soirée « essai » se lance")
+time.sleep(1.5)
+verifier(present("Déformer", True) or present("Régler en grand", True), "après la soirée, on est revenu dans l'appli")
 verifier(taper("Annuler", True), "bouton « Annuler »")
 
 # --- Images : Noël en premier
 verifier(onglet("Images"), "onglet « Images »")
 verifier(present("Noël", True), "la section Noël est en haut de l'onglet Images")
+verifier(defiler_jusqua("Musique de Noël") and taper("Musique de Noël"), "musique de Noël allumée")
+time.sleep(2)
+verifier(present("Volume de la musique", False), "curseur du volume de la musique avec sa valeur")
+verifier(taper("Musique de Noël"), "musique de Noël éteinte")
+remonter()
+verifier(taper("Aide : Noël", True), "petit « ? » de la section Noël")
+time.sleep(1)
+verifier(present("Spectacle", False) and taper("Compris", True), "le petit « ? » montre l'explication et se ferme")
 noel = ["Neige qui tombe", "Père Noël en traîneau", "Sapin illuminé", "Guirlandes lumineuses", "Bonhomme de neige",
         "Ombre du Père Noël", "Joyeux Noël", "Pluie de cadeaux", "Cheminée", "Spectacle de Noël"]
 for i, nom in enumerate(noel):
@@ -106,12 +119,14 @@ for nom2 in ["Pavé couché (boîte plate)", "Cylindre (boîte ronde, pot)", "C�
     if defiler_jusqua("Ajouter une forme") and taper("Ajouter une forme"):
         verifier(taper(nom2, True), "cube ajouté : « " + nom2 + " »")
 time.sleep(1)
-verifier(taper("Faces en couleur : oui", True) or taper("Faces en couleur : non", True), "bascule « Faces en couleur »")
+verifier(taper("Faces en couleur", True), "interrupteur « Faces en couleur »")
+verifier(taper("Faces en couleur", True), "interrupteur « Faces en couleur » remis")
 habillages = ["Vivarium", "Cadeau rayé", "Cadeau écossais", "Bois", "Or", "Paquet cadeau", "Cadeau magique", "Père Noël", "Bonhomme de neige", "Renne", "Lutin", "Lanterne", "Sapin",
               "Glace", "Aquarium", "Feu", "Arc-en-ciel", "Ciel étoilé", "Dé", "Lettre", "Éteint"]
 remonter()
 for i, nom in enumerate(habillages):
     ok = defiler_jusqua(nom) and taper(nom, True)
+    time.sleep(0.6)
     verifier(ok, "habillage « " + nom + " »")
     if i in (0, 1, 6, 19):
         time.sleep(1)
@@ -172,16 +187,45 @@ if present("Continuer", True):
     accepter_autorisations(12)
     time.sleep(1)
 verifier(present("Quel jeu", False), "menu « Quel jeu ? »")
-verifier(taper("Aquarium : nourrir", False), "jeu « Aquarium (ce téléphone vise) »")
+verifier(taper("Code à flasher", False), "menu « Code à flasher »")
+time.sleep(1.5)
+capture("73_code_a_flasher" + suffixe)
+verifier(present("Rejoindre l'aquarium", False) or present("Pas de Wi-Fi", False), "le code à flasher (ou l'explication sans Wi-Fi) s'affiche")
+taper("Fermer", True) or taper("Compris", True)
+time.sleep(1)
+verifier(taper("Jeux", True) and taper("Aquarium : nourrir", False), "jeu « Aquarium (ce téléphone vise) »")
 time.sleep(2)
 accepter_autorisations()
 time.sleep(2)
+# le robot fait le doigt pour enlever la bulle « plein écran » d'Android
+for mot in ["Got it", "J'ai compris", "OK"]:
+    if present(mot, True):
+        taper(mot, True)
 for _ in range(4):
     taper_coord(0.5, 0.5)
 time.sleep(2)
 for _ in range(3):
     taper_coord(0.5, 0.5)
-time.sleep(4)
+# manette dans le navigateur : on joue le rôle d'un téléphone qui a flashé le code
+import urllib.request
+page = ""
+reponse = ""
+for port in range(8080, 8096):
+    adb("forward", "tcp:" + str(18000 + port - 8080), "tcp:" + str(port))
+    try:
+        page = urllib.request.urlopen("http://127.0.0.1:" + str(18000 + port - 8080) + "/manette", timeout=3).read().decode("utf-8")
+        if "NOURRIR" in page:
+            base = "http://127.0.0.1:" + str(18000 + port - 8080)
+            for k in range(40):
+                n = "1" if k % 4 == 0 else "0"
+                reponse = urllib.request.urlopen(base + "/m?id=web1&x=0.45&y=0.35&n=" + n + "&t=0&nom=L%C3%A9o", timeout=3).read().decode("utf-8")
+                time.sleep(0.25)
+            break
+    except Exception as e:
+        print("port", port, e)
+verifier("NOURRIR" in page, "la manette du navigateur s'ouvre (page NOURRIR)")
+verifier(reponse != "" and reponse != "attente", "la manette du navigateur est reliée au jeu (réponse : " + reponse + ")")
+time.sleep(5)
 capture("70_aquarium" + suffixe)
 retour()
 time.sleep(1)
@@ -216,6 +260,17 @@ verifier(present("Oreilles"), "réglages du visage présents")
 verifier(onglet("Projecteur"), "onglet « Projecteur »")
 verifier(defiler_jusqua("Vérifier maintenant"), "section « Mises à jour » avec « Vérifier maintenant »")
 verifier(present("Version installée", False), "la version installée est affichée")
+verifier(defiler_jusqua("Mur et luminosité") and taper("Crème ou beige", True), "couleur du mur « Crème ou beige »")
+time.sleep(1)
+capture("41_mur_creme" + suffixe)
+verifier(taper("Blanc", True), "couleur du mur « Blanc »")
+verifier(defiler_jusqua("Animation calme") and taper("Animation calme", False) and taper("Animation calme", False), "interrupteur « Animation calme »")
+verifier(defiler_jusqua("Programmer la projection") and defiler_jusqua("Début : ") and taper("Début : "), "heure de début de la projection")
+time.sleep(1)
+capture("42_heure" + suffixe)
+retour()
+time.sleep(1)
+verifier(defiler_jusqua("Soirée à lancer") , "choix de la soirée programmée")
 verifier(defiler_jusqua("Plein écran sur le téléphone") and taper("Plein écran sur le téléphone"), "bouton « Plein écran »")
 time.sleep(1)
 capture("40_plein_ecran" + suffixe)

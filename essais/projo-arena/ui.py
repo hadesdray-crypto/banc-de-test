@@ -38,9 +38,9 @@ def trouver(racine, texte, exact=False):
     if racine is None:
         return None
     for n in racine.iter("node"):
-        t = n.get("text") or ""
-        if (t.lower() == texte.lower()) if exact else (texte.lower() in t.lower()):
-            return n
+        for t in (n.get("text") or "", n.get("content-desc") or ""):
+            if t and ((t.lower() == texte.lower()) if exact else (texte.lower() in t.lower())):
+                return n
     return None
 
 
