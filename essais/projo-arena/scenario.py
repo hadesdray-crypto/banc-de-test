@@ -98,6 +98,10 @@ time.sleep(1.5)
 verifier(defiler_jusqua("Lancer « Essai »") and taper("Lancer « Essai »", False), "enchaînement « Essai » lancé")
 time.sleep(4)
 capture("65_enchainement_en_cours" + suffixe)
+for mot in ["Got it", "J'ai compris", "OK"]:
+    if present(mot, True):
+        taper(mot, True)
+        time.sleep(1)
 retour()
 time.sleep(1)
 if present("Quitter ?", True):
