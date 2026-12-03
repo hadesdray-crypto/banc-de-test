@@ -1,0 +1,120 @@
+=== Parcours (police normale) ===
+    relance : l'appli n'est pas au premier plan
+    plantages : 
+    journal : --------- beginning of system
+--------- beginning of main
+--------- beginning of kernel
+OK      l'accueil affiche l'état du projecteur
+OK      bouton « Déformer » visible sous l'aperçu
+OK      bouton « Cadrer » visible sous l'aperçu
+OK      bouton « Contour » visible sous l'aperçu
+OK      bouton « Annuler » visible sous l'aperçu
+OK      bouton « Plein écran » visible sous l'aperçu
+OK      bouton « Soirées » visible sous l'aperçu
+OK      bouton « Jeux » visible sous l'aperçu
+OK      onglet « Images » visible
+OK      onglet « Forme » visible
+OK      onglet « Cubes 3D » visible
+OK      onglet « Visages » visible
+OK      onglet « Projecteur » visible
+MESURE accueil (spectacle de Noël) | 3366 u0_a167      10 -10  12G 145M  82M S 62.9   7.3   1:13.52 fr.projo.arena | TOTAL    51203    45816      784      279    51203    52834    43175     5984
+ECHEC   réglage « Mode tablette légère » présent
+INFO tablette légère inactive
+ECHEC   réglage « Baisser l'écran » présent
+OK      onglet « Visages »
+OK      personnage « Père Noël qui parle »
+ECHEC   personnage « Fantôme qui parle »
+    am start : Starting: Intent { cmp=fr.projo.arena/.MainActivity (has extras) }
+    plantages : 
+OK      onglet « Visages » après relance
+ECHEC   section « Mon clone 3D »
+ECHEC   cinq photos proposées (face, profils, trois quarts)
+ECHEC   « Projeter ce clone »
+MESURE clone 3D projeté | 14346 u0_a167      10 -10  12G 170M  98M S 75.0   8.5  11:28.84 fr.projo.arena | TOTAL    70535    55332     6760      419    70535    66888    50829    12534
+ECHEC   éditeur des points du visage
+ECHEC   points validés
+ECHEC   mode « Micro en direct »
+ECHEC   mode « Automatique »
+ECHEC   « Enregistrer une phrase »
+ECHEC   phrase enregistrée
+ECHEC   la phrase 1 est rejouée
+ECHEC   réglages du visage dessiné présents
+    relance : l'appli n'est pas au premier plan
+    plantages : 
+    journal : --------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+OK      section « Enchaînements » en haut de l'onglet Images
+OK      « Créer un enchaînement »
+OK      étape « Père Noël en traîneau » ajoutée
+OK      étape « Neige qui tombe » ajoutée
+ECHEC   étape « Lutin qui parle » ajoutée
+ECHEC   trois étapes dans l'enchaînement
+ECHEC   étape descendue d'un cran
+ECHEC   enchaînement enregistré
+ECHEC   enchaînement « Essai » lancé
+MESURE enchaînement en cours | 1021 u0_a167      10 -10  12G 199M  94M S  133  10.0   9:53.22 fr.projo.arena | TOTAL   102234    89368     2824      428   102234    87216    74684     8857
+OK      enchaînement en cours affiché
+ECHEC   « Ajouter une action à heure fixe »
+ECHEC   heure choisie
+ECHEC   action « Lancer un enchaînement Essai » ajoutée
+ECHEC   l'action à heure fixe est dans la liste
+    relance : l'appli n'est pas au premier plan
+    plantages : 
+    journal : --------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+OK      flèche retour : demande « Quitter ? »
+OK      flèche retour sur la fenêtre : la ferme sans quitter
+OK      le bouton « ? » ouvre l'aide
+OK      l'aide parle des cubes 3D
+OK      outil « Cadrer »
+OK      outil « Contour »
+OK      outil « Déformer »
+OK      « Soirées » ouvre le menu des soirées
+OK      la soirée propose plein écran, aquarium, musique
+OK      soirée « essai » enregistrée
+OK      la soirée « essai » est dans la liste
+OK      la soirée « essai » se lance
+OK      après la soirée, on est revenu dans l'appli
+OK      bouton « Annuler »
+OK      onglet « Images »
+OK      la section Noël est en haut de l'onglet Images
+ECHEC   musique de Noël allumée
+ECHEC   curseur du volume de la musique avec sa valeur
+ECHEC   musique de Noël éteinte
+OK      petit « ? » de la section Noël
+OK      le petit « ? » montre l'explication et se ferme
+OK      décor de Noël « Neige qui tombe » choisi
+OK      décor de Noël « Père Noël en traîneau » choisi
+OK      décor de Noël « Sapin illuminé » choisi
+OK      décor de Noël « Guirlandes lumineuses » choisi
+ECHEC   décor de Noël « Bonhomme de neige » choisi
+ECHEC   décor de Noël « Ombre du Père Noël » choisi
+ECHEC   décor de Noël « Joyeux Noël » choisi
+ECHEC   décor de Noël « Pluie de cadeaux » choisi
+ECHEC   décor de Noël « Cheminée » choisi
+ECHEC   décor de Noël « Spectacle de Noël » choisi
+ECHEC   image « Feu » choisie
+ECHEC   image « Aquarium » choisie
+ECHEC   image « Globe » choisie
+ECHEC   image « Cube 3D » choisie
+ECHEC   image « Repère » choisie
+ECHEC   bouton « Recentrer l'image »
+OK      onglet « Forme »
+OK      forme « Porte » choisie
+OK      forme « Rond » choisie
+OK      forme « Carré » choisie
+ECHEC   finesse « 25 points »
+ECHEC   finesse « 9 points »
+ECHEC   ligne lumineuse horizontale
+ECHEC   aucune ligne
+ECHEC   fenêtre des zones sans projection
+OK      onglet « Cubes 3D »
+OK      bouton « Ajouter une forme »
+OK      choix « Cube vu de coin »
+ECHEC   outils des cubes sous l'aperçu
+ECHEC   interrupteur « Faces en couleur »
+ECHEC   interrupteur « Faces en couleur » remis
+ECHEC   habillage « Vivarium »
+ECHEC   habillage « Cadeau rayé »

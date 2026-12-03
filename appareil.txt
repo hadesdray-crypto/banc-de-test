@@ -1,0 +1,3 @@
+11
+sdk_gphone_x86_64
+Physical size: 1080x1920
