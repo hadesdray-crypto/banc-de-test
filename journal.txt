@@ -1,0 +1,139 @@
+=== Parcours (police normale) ===
+    (lecture de l'écran ratée : )
+OK      l'accueil affiche l'état du projecteur
+OK      bouton « Déformer » visible sous l'aperçu
+OK      bouton « Cadrer » visible sous l'aperçu
+OK      bouton « Contour » visible sous l'aperçu
+OK      bouton « Annuler » visible sous l'aperçu
+OK      bouton « Plein écran » visible sous l'aperçu
+OK      bouton « Soirées » visible sous l'aperçu
+OK      bouton « Jeux » visible sous l'aperçu
+OK      onglet « Images » visible
+OK      onglet « Forme » visible
+OK      onglet « Cubes 3D » visible
+OK      onglet « Visages » visible
+OK      onglet « Projecteur » visible
+MESURE accueil (spectacle de Noël) | 3246 u0_a192      10 -10  13G 160M  81M S 28.0   4.0   0:53.79 fr.projo.arena | TOTAL    42358    36620     1480        0   165884    47534    37593     6583
+MESURE spectacle en continu, minute 2 | 3246 u0_a192      10 -10  13G 162M  82M S 46.4   4.1   1:50.40 fr.projo.arena | TOTAL    44734    38828     1508        0   168748    48555    39574     5650
+MESURE spectacle en continu, minute 5 | 3246 u0_a192      10 -10  13G 164M  82M S 50.7   4.1   3:03.73 fr.projo.arena | TOTAL    46897    40964     1508        0   170996    49913    40461     5934
+MESURE spectacle en continu, minute 7 | 3246 u0_a192      10 -10  13G 163M  82M S 43.5   4.1   4:17.47 fr.projo.arena | TOTAL    46537    38980     1508        0   169164    48929    38161     7269
+MESURE spectacle en continu, minute 10 | 3246 u0_a192      10 -10  13G 165M  82M S 47.0   4.2   5:31.60 fr.projo.arena | TOTAL    49618    41728     1508        0   171976    49855    40228     6129
+OK      réglage « Mode tablette légère » présent
+INFO tablette légère inactive
+OK      réglage « Baisser l'écran » présent
+OK      onglet « Visages »
+OK      personnage « Père Noël qui parle »
+OK      personnage « Fantôme qui parle »
+    am start : Starting: Intent { cmp=fr.projo.arena/.MainActivity (has extras) }
+    plantages : 
+OK      onglet « Visages » après relance
+OK      section « Mon clone 3D »
+OK      cinq photos proposées (face, profils, trois quarts)
+OK      « Projeter ce clone »
+MESURE clone 3D projeté | 8637 u0_a192      10 -10  13G 161M  83M S 52.6   4.1   4:29.87 fr.projo.arena | TOTAL    45487    37496     1480        0   168476    47513    36882     6849
+OK      éditeur des points du visage
+OK      points validés
+OK      mode « Micro en direct »
+OK      mode « Automatique »
+OK      « Enregistrer une phrase »
+OK      phrase enregistrée
+OK      la phrase 1 est rejouée
+OK      réglages du visage dessiné présents
+OK      section « Enchaînements » en haut de l'onglet Images
+OK      « Créer un enchaînement »
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      étape « Père Noël en traîneau » ajoutée
+    (lecture de l'écran ratée : )
+OK      étape « Neige qui tombe » ajoutée
+    (lecture de l'écran ratée : )
+OK      étape « Lutin qui parle » ajoutée
+OK      trois étapes dans l'enchaînement
+OK      étape descendue d'un cran
+OK      enchaînement enregistré
+ECHEC   enchaînement « Essai » lancé
+MESURE enchaînement en cours | [1m12271 u0_a192      10 -10  13G 165M  86M R 54.1   4.2  10:19.79 fr.projo.arena | TOTAL    47762    39848      984        0   173528    55611    37945    13710
+OK      enchaînement en cours affiché
+OK      « Ajouter une action à heure fixe »
+OK      heure choisie
+ECHEC   action « Lancer un enchaînement Essai » ajoutée
+ECHEC   l'action à heure fixe est dans la liste
+OK      flèche retour : demande « Quitter ? »
+OK      flèche retour sur la fenêtre : la ferme sans quitter
+OK      le bouton « ? » ouvre l'aide
+    (lecture de l'écran ratée : )
+OK      l'aide parle des cubes 3D
+OK      outil « Cadrer »
+OK      outil « Contour »
+OK      outil « Déformer »
+OK      « Soirées » ouvre le menu des soirées
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      la soirée propose plein écran, aquarium, musique
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      soirée « essai » enregistrée
+ECHEC   la soirée « essai » est dans la liste
+ECHEC   la soirée « essai » se lance
+ECHEC   après la soirée, on est revenu dans l'appli
+ECHEC   bouton « Annuler »
+OK      onglet « Images »
+OK      la section Noël est en haut de l'onglet Images
+OK      musique de Noël allumée
+ECHEC   curseur du volume de la musique avec sa valeur
+OK      musique de Noël éteinte
+OK      petit « ? » de la section Noël
+OK      le petit « ? » montre l'explication et se ferme
+OK      décor de Noël « Neige qui tombe » choisi
+OK      décor de Noël « Père Noël en traîneau » choisi
+OK      décor de Noël « Sapin illuminé » choisi
+OK      décor de Noël « Guirlandes lumineuses » choisi
+OK      décor de Noël « Bonhomme de neige » choisi
+OK      décor de Noël « Ombre du Père Noël » choisi
+OK      décor de Noël « Joyeux Noël » choisi
+OK      décor de Noël « Pluie de cadeaux » choisi
+OK      décor de Noël « Cheminée » choisi
+OK      décor de Noël « Spectacle de Noël » choisi
+OK      image « Feu » choisie
+OK      image « Aquarium » choisie
+OK      image « Globe » choisie
+OK      image « Cube 3D » choisie
+OK      image « Repère » choisie
+OK      bouton « Recentrer l'image »
+OK      onglet « Forme »
+OK      forme « Porte » choisie
+OK      forme « Rond » choisie
+OK      forme « Carré » choisie
+OK      finesse « 25 points »
+OK      finesse « 9 points »
+OK      ligne lumineuse horizontale
+OK      aucune ligne
+OK      fenêtre des zones sans projection
+OK      onglet « Cubes 3D »
+OK      bouton « Ajouter une forme »
+    (lecture de l'écran ratée : )
+OK      choix « Cube vu de coin »
+OK      outils des cubes sous l'aperçu
+    (lecture de l'écran ratée : )
+OK      cube ajouté : « Pavé couché (boîte plate) »
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      cube ajouté : « Cylindre (boîte ronde, pot) »
+    (lecture de l'écran ratée : )
+OK      cube ajouté : « Cône (sapin en papier) »
+    (lecture de l'écran ratée : )
+OK      cube ajouté : « Pyramide »
+OK      interrupteur « Faces en couleur »
+OK      interrupteur « Faces en couleur » remis
+OK      habillage « Vivarium »
+ECHEC   habillage « Cadeau rayé »
+ECHEC   habillage « Cadeau écossais »
+    (lecture de l'écran ratée : )
+ECHEC   habillage « Bois »
+ECHEC   habillage « Or »
+ECHEC   habillage « Paquet cadeau »
+ECHEC   habillage « Cadeau magique »
+ECHEC   habillage « Père Noël »
