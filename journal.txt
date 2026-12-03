@@ -1,0 +1,305 @@
+=== Parcours (police normale) ===
+    relance : l'appli n'est pas au premier plan
+    plantages : 
+    journal : --------- beginning of system
+12-03 15:47:36.489   557   574 W ActivityManager: Slow operation: 102ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      l'accueil affiche l'état du projecteur
+OK      bouton « Déformer » visible sous l'aperçu
+OK      bouton « Cadrer » visible sous l'aperçu
+OK      bouton « Contour » visible sous l'aperçu
+OK      bouton « Annuler » visible sous l'aperçu
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      bouton « Plein écran » visible sous l'aperçu
+OK      bouton « Soirées » visible sous l'aperçu
+    (lecture de l'écran ratée : )
+OK      bouton « Jeux » visible sous l'aperçu
+OK      onglet « Images » visible
+OK      onglet « Forme » visible
+OK      onglet « Cubes 3D » visible
+OK      onglet « Visages » visible
+    (lecture de l'écran ratée : )
+OK      onglet « Projecteur » visible
+MESURE accueil (spectacle de Noël) | 2342 u0_a209      10 -10  15G 165M  86M S 53.1   4.2   2:59.62 fr.projo.arena | TOTAL    39497    33528     1592        0   168976    46887    36997     5906
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      réglage « Mode tablette légère » présent
+INFO tablette légère inactive
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      réglage « Baisser l'écran » présent
+    (lecture de l'écran ratée : )
+OK      onglet « Visages »
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      personnage « Père Noël qui parle »
+    (lecture de l'écran ratée : )
+OK      personnage « Fantôme qui parle »
+    am start : Starting: Intent { cmp=fr.projo.arena/.MainActivity (has extras) }
+    plantages : 
+OK      onglet « Visages » après relance
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      section « Mon clone 3D »
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      cinq photos proposées (face, profils, trois quarts)
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+ECHEC   « Projeter ce clone »
+MESURE clone 3D projeté | 6642 u0_a209      10 -10  15G 167M  88M S 22.4   4.2  21:35.71 fr.projo.arena | TOTAL    41973    33904     1608        0   170956    49257    36196     8807
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+ECHEC   éditeur des points du visage
+ECHEC   points validés
+OK      mode « Micro en direct »
+OK      mode « Automatique »
+OK      « Enregistrer une phrase »
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      phrase enregistrée
+OK      la phrase 1 est rejouée
+OK      réglages du visage dessiné présents
+    relance : l'appli n'est pas au premier plan
+    plantages : 
+    journal : 
+    (lecture de l'écran ratée : )
+OK      section « Enchaînements » en haut de l'onglet Images
+OK      « Créer un enchaînement »
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      étape « Père Noël en traîneau » ajoutée
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      étape « Neige qui tombe » ajoutée
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      étape « Lutin qui parle » ajoutée
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      trois étapes dans l'enchaînement
+OK      étape descendue d'un cran
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      enchaînement enregistré
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+ECHEC   enchaînement « Essai » lancé
+MESURE enchaînement en cours | 12986 u0_a209      10 -10  15G 173M  93M S 73.3   4.4  21:34.21 fr.projo.arena | TOTAL    43257    34644     1060        0   177196    52444    36616    11302
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      enchaînement en cours affiché
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      « Ajouter une action à heure fixe »
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      heure choisie
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+ECHEC   action « Lancer un enchaînement Essai » ajoutée
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+ECHEC   l'action à heure fixe est dans la liste
+    relance : l'appli n'est pas au premier plan
+    plantages : 
+    journal : 
+    (lecture de l'écran ratée : )
+OK      flèche retour : demande « Quitter ? »
+OK      flèche retour sur la fenêtre : la ferme sans quitter
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      le bouton « ? » ouvre l'aide
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      l'aide parle des cubes 3D
+OK      outil « Cadrer »
+OK      outil « Contour »
+OK      outil « Déformer »
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      « Soirées » ouvre le menu des soirées
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+ECHEC   la soirée propose plein écran, aquarium, musique
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      soirée « essai » enregistrée
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      la soirée « essai » est dans la liste
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+OK      la soirée « essai » se lance
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+    (lecture de l'écran ratée : )
+ECHEC   après la soirée, on est revenu dans l'appli
+ECHEC   bouton « Annuler »
+    (lecture de l'écran ratée : )
+ECHEC   onglet « Images »
+ECHEC   la section Noël est en haut de l'onglet Images
+ECHEC   musique de Noël allumée
+ECHEC   curseur du volume de la musique avec sa valeur
+ECHEC   musique de Noël éteinte
+    (lecture de l'écran ratée : )
+ECHEC   petit « ? » de la section Noël
+ECHEC   le petit « ? » montre l'explication et se ferme
+ECHEC   décor de Noël « Neige qui tombe » choisi
+ECHEC   décor de Noël « Père Noël en traîneau » choisi
+ECHEC   décor de Noël « Sapin illuminé » choisi
+ECHEC   décor de Noël « Guirlandes lumineuses » choisi
+ECHEC   décor de Noël « Bonhomme de neige » choisi
+ECHEC   décor de Noël « Ombre du Père Noël » choisi
+ECHEC   décor de Noël « Joyeux Noël » choisi
+ECHEC   décor de Noël « Pluie de cadeaux » choisi
+ECHEC   décor de Noël « Cheminée » choisi
