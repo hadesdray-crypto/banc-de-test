@@ -40,6 +40,23 @@ for nom in ["Déformer", "Cadrer", "Contour", "Annuler", "Plein écran", "Soiré
 for nom in ["Images", "Forme", "Cubes 3D", "Visages", "Projecteur"]:
     verifier(present(nom, True), "onglet « " + nom + " » visible")
 
+# mesure : processeur et mémoire de l'appli à un moment donné (tablette faible : doit rester raisonnable)
+def mesurer(nom):
+    try:
+        t = adb("shell", "top", "-n", "1")
+        lignes = [l for l in str(t).splitlines() if "fr.projo.arena" in l or "projo.arena" in l]
+        m = adb("shell", "dumpsys", "meminfo", "fr.projo.arena")
+        tot = [l for l in str(m).splitlines() if "TOTAL" in l][:1]
+        print("MESURE " + nom + " | " + (lignes[0].strip() if lignes else "?") + " | " + (tot[0].strip() if tot else "?"), flush=True)
+    except Exception as e:
+        print("MESURE " + nom + " impossible : " + str(e), flush=True)
+
+time.sleep(5)
+mesurer("accueil (spectacle de Noël)")
+verifier(onglet("Projecteur") and defiler_jusqua("Mode tablette légère"), "réglage « Mode tablette légère » présent")
+print("INFO " + ("tablette légère ACTIVE" if present("en ce moment : actif", False) else "tablette légère inactive"), flush=True)
+verifier(defiler_jusqua("Baisser l'écran de la tablette"), "réglage « Baisser l'écran » présent")
+
 # --- Visages : personnages qui parlent, clone 3D, faire parler (tôt dans le parcours)
 for perm in ["RECORD_AUDIO", "CAMERA"]:
     adb("shell", "pm", "grant", "fr.projo.arena", "android.permission." + perm)
@@ -58,6 +75,7 @@ verifier(defiler_jusqua("Profil gauche") and present("Trois quarts droit", False
 verifier(defiler_jusqua("Projeter ce clone") and taper("Projeter ce clone", True), "« Projeter ce clone »")
 time.sleep(3)
 capture("61_clone_3d" + suffixe)
+mesurer("clone 3D projeté")
 verifier(defiler_jusqua("Points") and taper("Points", True), "éditeur des points du visage")
 time.sleep(2)
 capture("62_points_visage" + suffixe)
@@ -98,6 +116,7 @@ time.sleep(1.5)
 verifier(defiler_jusqua("Lancer « Essai »") and taper("Lancer « Essai »", False), "enchaînement « Essai » lancé")
 time.sleep(4)
 capture("65_enchainement_en_cours" + suffixe)
+mesurer("enchaînement en cours")
 for mot in ["Got it", "J'ai compris", "OK"]:
     if present(mot, True):
         taper(mot, True)
@@ -304,6 +323,7 @@ verifier("NOURRIR" in page, "la manette du navigateur s'ouvre (page NOURRIR)")
 verifier(reponse != "" and reponse != "attente", "la manette du navigateur est reliée au jeu (réponse : " + reponse + ")")
 time.sleep(5)
 capture("70_aquarium" + suffixe)
+mesurer("aquarium")
 retour()
 time.sleep(1)
 verifier(present("Jeu en pause", False), "flèche retour : menu de pause du jeu")
