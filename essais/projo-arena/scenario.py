@@ -18,8 +18,16 @@ def verifier(condition, message):
 
 def relancer():
     adb("shell", "am", "force-stop", "fr.projo.arena")
-    adb("shell", "am", "start", "-W", "-n", "fr.projo.arena/.MainActivity")
-    time.sleep(4)
+    adb("shell", "am", "start", "-n", "fr.projo.arena/.MainActivity")
+    for _ in range(10):
+        time.sleep(2)
+        if "fr.projo.arena" in str(adb("shell", "dumpsys", "window", "windows")).split("mCurrentFocus")[-1][:200]:
+            return
+    print("    relance : l'appli n'est pas au premier plan", flush=True)
+    print("    plantages : " + str(adb("logcat", "-d", "-b", "crash")).strip()[-3000:], flush=True)
+    print("    journal : " + str(adb("logcat", "-d", "-t", "60", "AndroidRuntime:E", "ActivityManager:I", "*:S")).strip()[-3000:], flush=True)
+    adb("shell", "am", "start", "-n", "fr.projo.arena/.MainActivity")
+    time.sleep(6)
 
 
 def onglet(nom):
