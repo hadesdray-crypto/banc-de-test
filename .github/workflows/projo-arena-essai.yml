@@ -12,12 +12,12 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 95
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          # (essai ciblé : seulement la tablette faible)
+          - { nom: android14-telephone, api: 34, profile: pixel_5, ram: 4096, opts: "-gpu angle_indirect" }
           - { nom: android7-tablette-faible, api: 24, profile: "Nexus 7", ram: 1024, opts: "-gpu swiftshader_indirect -cores 2" }
     steps:
       - uses: actions/checkout@v4
