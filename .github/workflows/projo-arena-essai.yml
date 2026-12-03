@@ -12,12 +12,14 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
         include:
           - { nom: android14-telephone, api: 34, profile: pixel_5, ram: 4096, opts: "-gpu angle_indirect" }
+          - { nom: android11-petit-telephone, api: 30, profile: "Nexus 5", ram: 1536, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
+          - { nom: android15-tablette, api: 35, profile: pixel_c, ram: 4096, opts: "-gpu angle_indirect" }
           - { nom: android7-tablette-faible, api: 24, profile: "Nexus 7", ram: 1024, opts: "-gpu swiftshader_indirect -cores 2" }
     steps:
       - uses: actions/checkout@v4

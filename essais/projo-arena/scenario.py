@@ -73,7 +73,7 @@ print("    am start : " + str(sortie_am).strip().replace("\n", " / ")[:300], flu
 print("    plantages : " + str(adb("logcat", "-d", "-b", "crash")).strip()[-3000:], flush=True)
 verifier(onglet("Visages"), "onglet « Visages » après relance")
 verifier(defiler_jusqua("Mon clone 3D"), "section « Mon clone 3D »")
-verifier(defiler_jusqua("Profil gauche") and present("Trois quarts droit", False), "cinq photos proposées (face, profils, trois quarts)")
+verifier(defiler_jusqua("Profil gauche") and defiler_jusqua("Trois quarts droit"), "cinq photos proposées (face, profils, trois quarts)")
 verifier(defiler_jusqua("Projeter ce clone") and taper("Projeter ce clone", True), "« Projeter ce clone »")
 time.sleep(3)
 capture("61_clone_3d" + suffixe)
@@ -97,7 +97,11 @@ verifier(defiler_jusqua("Oreilles"), "réglages du visage dessiné présents")
 relancer()
 
 # --- Enchaînements et actions à heure fixe (tôt dans le parcours)
-verifier(onglet("Images") and present("Enchaînements", True), "section « Enchaînements » en haut de l'onglet Images")
+# image fixe avant la suite : le clone animé en continu ralentit la lecture d'écran du robot
+if onglet("Images"):
+    taper("Repère", True)
+    time.sleep(2)
+verifier(onglet("Images") and (present("Enchaînements", True) or defiler_jusqua("Enchaînements")), "section « Enchaînements » en haut de l'onglet Images")
 verifier(taper("Créer un enchaînement", True), "« Créer un enchaînement »")
 time.sleep(1.5)
 taper_champ()

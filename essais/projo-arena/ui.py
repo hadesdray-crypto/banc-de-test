@@ -17,7 +17,7 @@ def taille_ecran():
 
 def dump():
     # l'aperçu animé empêche parfois le robot de lire l'écran du premier coup : on réessaie
-    for essai in range(4):
+    for essai in range(6):
         adb("shell", "rm", "-f", "/sdcard/ui.xml")
         sortie = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
         texte = adb("exec-out", "cat", "/sdcard/ui.xml")
@@ -25,7 +25,7 @@ def dump():
             return ET.fromstring(texte[texte.index("<"):])
         except Exception:
             print("    (lecture de l'écran ratée : " + str(sortie).strip()[:120] + ")", flush=True)
-            time.sleep(0.8)
+            time.sleep(1.5)
     return None
 
 
