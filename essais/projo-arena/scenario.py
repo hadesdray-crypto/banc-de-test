@@ -16,12 +16,18 @@ def verifier(condition, message):
         capture("echec_" + str(len(echecs)) + suffixe)
 
 
+def au_premier_plan():
+    a = str(adb("shell", "dumpsys", "activity", "activities"))
+    lignes = [l for l in a.splitlines() if "ResumedActivity" in l]
+    return any("fr.projo.arena" in l for l in lignes)
+
+
 def relancer():
     adb("shell", "am", "force-stop", "fr.projo.arena")
     adb("shell", "am", "start", "-n", "fr.projo.arena/.MainActivity")
     for _ in range(10):
         time.sleep(2)
-        if "fr.projo.arena" in str(adb("shell", "dumpsys", "window", "windows")).split("mCurrentFocus")[-1][:200]:
+        if au_premier_plan():
             return
     print("    relance : l'appli n'est pas au premier plan", flush=True)
     print("    plantages : " + str(adb("logcat", "-d", "-b", "crash")).strip()[-3000:], flush=True)
@@ -30,7 +36,24 @@ def relancer():
     time.sleep(6)
 
 
+def ramener():
+    """Si un essai précédent a laissé l'appli ailleurs (plein écran, fenêtre, autre appli), on revient à l'écran principal."""
+    for i in range(4):
+        n = dump()
+        if n is not None and trouver(n, "Visages", True) is not None and trouver(n, "Projecteur", True) is not None:
+            return
+        if n is not None and trouver(n, "Quitter ?", True) is not None:
+            taper("Rester", True)
+            continue
+        if i < 3 and au_premier_plan():
+            retour()
+        else:
+            print("    (reprise : l'appli est relancée)", flush=True)
+            relancer()
+
+
 def onglet(nom):
+    ramener()
     remonter()
     return taper(nom, True)
 
@@ -51,8 +74,8 @@ for nom in ["Images", "Forme", "Cubes 3D", "Visages", "Projecteur"]:
 # mesure : processeur et mémoire de l'appli à un moment donné (tablette faible : doit rester raisonnable)
 def mesurer(nom):
     try:
-        t = adb("shell", "top", "-n", "1")
-        lignes = [l for l in str(t).splitlines() if "fr.projo.arena" in l or "projo.arena" in l]
+        t = adb("shell", "top", "-d", "5", "-n", "2")
+        lignes = [l for l in str(t).splitlines() if "fr.projo.arena" in l or "projo.arena" in l][-1:]
         m = adb("shell", "dumpsys", "meminfo", "fr.projo.arena")
         tot = [l for l in str(m).splitlines() if "TOTAL" in l][:1]
         print("MESURE " + nom + " | " + (lignes[0].strip() if lignes else "?") + " | " + (tot[0].strip() if tot else "?"), flush=True)
@@ -61,6 +84,10 @@ def mesurer(nom):
 
 time.sleep(5)
 mesurer("accueil (spectacle de Noël)")
+# endurance : le spectacle tourne seul 10 minutes, on relève le processeur et la mémoire régulièrement
+for k in range(4):
+    time.sleep(150)
+    mesurer("spectacle en continu, minute " + str((k + 1) * 150 // 60))
 verifier(onglet("Projecteur") and defiler_jusqua("Mode tablette légère"), "réglage « Mode tablette légère » présent")
 print("INFO " + ("tablette légère ACTIVE" if present("en ce moment : actif", False) else "tablette légère inactive"), flush=True)
 verifier(defiler_jusqua("Baisser l'écran de la tablette"), "réglage « Baisser l'écran » présent")
