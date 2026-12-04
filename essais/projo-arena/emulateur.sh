@@ -12,6 +12,11 @@ adb shell pm grant fr.projo.arena android.permission.CAMERA 2>/dev/null
 # deuxième écran simulé (comme un projecteur branché)
 adb shell settings put global overlay_display_devices "1280x720/213"
 sleep 4
+if [ -f "$D/DIAGNOSTIC" ]; then
+  echo "=== Diagnostic mémoire ==="
+  python3 "$D/diagnostic.py" 2>&1 | tee "$SORTIE/diagnostic.txt"
+  exit 0
+fi
 if [ -f "$D/ENDURANCE" ]; then
   echo "=== Endurance ==="
   python3 "$D/endurance.py" | tee "$SORTIE/endurance.txt"
