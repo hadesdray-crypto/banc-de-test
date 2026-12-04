@@ -12,6 +12,11 @@ adb shell pm grant fr.projo.arena android.permission.CAMERA 2>/dev/null
 # deuxième écran simulé (comme un projecteur branché)
 adb shell settings put global overlay_display_devices "1280x720/213"
 sleep 4
+if [ -f "$D/ENDURANCE" ]; then
+  echo "=== Endurance ==="
+  python3 "$D/endurance.py" | tee "$SORTIE/endurance.txt"
+  exit 0
+fi
 adb logcat -c
 echo "=== Parcours (police normale) ==="
 python3 "$D/scenario.py" "" | tee "$SORTIE/parcours-normal.txt"
