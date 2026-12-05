@@ -1,0 +1,15 @@
+=== Variante normal ===
+Variante : normal
+MESURE minute 0 | natif occupé 29 Mo (alloué 32) | java 6 Mo | total 44 Mo
+MESURE minute 5 | natif occupé 33 Mo (alloué 36) | java 5 Mo | total 47 Mo
+MESURE minute 10 | natif occupé 38 Mo (alloué 40) | java 5 Mo | total 54 Mo
+MESURE minute 15 | natif occupé 41 Mo (alloué 44) | java 6 Mo | total 57 Mo
+MESURE minute 20 | natif occupé 46 Mo (alloué 48) | java 5 Mo | total 61 Mo
+MESURE minute 25 | natif occupé 51 Mo (alloué 52) | java 5 Mo | total 66 Mo
+MESURE minute 30 | natif occupé 54 Mo (alloué 56) | java 5 Mo | total 69 Mo
+MESURE minute 35 | natif occupé 56 Mo (alloué 60) | java 5 Mo | total 72 Mo
+MESURE minute 40 | natif occupé 59 Mo (alloué 64) | java 5 Mo | total 75 Mo
+MESURE minute 45 | natif occupé 64 Mo (alloué 68) | java 4 Mo | total 79 Mo
+MESURE minute 50 | natif occupé 68 Mo (alloué 72) | java 6 Mo | total 85 Mo
+MESURE minute 55 | natif occupé 72 Mo (alloué 76) | java 5 Mo | total 87 Mo
+MESURE minute 60 | natif occupé 75 Mo (alloué 80) | java 5 Mo | total 91 Mo
