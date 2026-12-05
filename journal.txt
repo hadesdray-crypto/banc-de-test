@@ -1,0 +1,15 @@
+=== Variante surface ===
+Variante : surface
+MESURE minute 0 | natif occupé 26 Mo (alloué 35) | java 13 Mo | total 51 Mo
+MESURE minute 5 | natif occupé 8 Mo (alloué 16) | java 12 Mo | total 32 Mo
+MESURE minute 10 | natif occupé 8 Mo (alloué 16) | java 12 Mo | total 32 Mo
+MESURE minute 15 | natif occupé 8 Mo (alloué 17) | java 13 Mo | total 34 Mo
+MESURE minute 20 | natif occupé 8 Mo (alloué 16) | java 12 Mo | total 32 Mo
+MESURE minute 25 | natif occupé 8 Mo (alloué 16) | java 13 Mo | total 33 Mo
+MESURE minute 30 | natif occupé 8 Mo (alloué 16) | java 12 Mo | total 33 Mo
+MESURE minute 35 | natif occupé 27 Mo (alloué 36) | java 14 Mo | total 54 Mo
+MESURE minute 40 | natif occupé 8 Mo (alloué 16) | java 12 Mo | total 33 Mo
+MESURE minute 45 | natif occupé 8 Mo (alloué 16) | java 12 Mo | total 33 Mo
+MESURE minute 50 | natif occupé 8 Mo (alloué 16) | java 13 Mo | total 34 Mo
+MESURE minute 55 | natif occupé 8 Mo (alloué 16) | java 13 Mo | total 34 Mo
+MESURE minute 60 | natif occupé 27 Mo (alloué 36) | java 13 Mo | total 54 Mo
