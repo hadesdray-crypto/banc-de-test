@@ -12,12 +12,16 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { nom: android7-tablette-faible, api: 24, profile: "Nexus 7", ram: 1024, opts: "-gpu swiftshader_indirect -cores 2" }
+          - { nom: android7-normal, variante: normal, api: 24, profile: "Nexus 7", ram: 1024, opts: "-gpu swiftshader_indirect -cores 2" }
+          - { nom: android7-sansprojo, variante: sansprojo, api: 24, profile: "Nexus 7", ram: 1024, opts: "-gpu swiftshader_indirect -cores 2" }
+          - { nom: android7-repere, variante: repere, api: 24, profile: "Nexus 7", ram: 1024, opts: "-gpu swiftshader_indirect -cores 2" }
+          - { nom: android10-normal, variante: normal, api: 29, profile: "Nexus 7", ram: 1536, opts: "-gpu swiftshader_indirect -cores 2" }
+          - { nom: android7-feu, variante: feu, api: 24, profile: "Nexus 7", ram: 1024, opts: "-gpu swiftshader_indirect -cores 2" }
     steps:
       - uses: actions/checkout@v4
       - name: Outils du robot
@@ -36,6 +40,8 @@ jobs:
           done
           exit 1
       - name: Essai sur ${{ matrix.nom }}
+        env:
+          VARIANTE: ${{ matrix.variante }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
