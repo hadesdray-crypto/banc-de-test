@@ -1,0 +1,32 @@
+=== Endurance ===
+Endurance : 4.5 h, horloge de l'appli avancée de 21 jours, appli n°3981
+MESURE minute 1 | processeur 23 % d'un cœur | occupée 44 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 11 | processeur 21 % d'un cœur | occupée 47 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 21 | processeur 24 % d'un cœur | occupée 48 Mo, tas 34 Mo | image qui bouge : oui
+MESURE minute 31 | processeur 22 % d'un cœur | occupée 47 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 41 | processeur 22 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 51 | processeur 19 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 61 | processeur 24 % d'un cœur | occupée 50 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 71 | processeur 19 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 81 | processeur 21 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 91 | processeur 21 % d'un cœur | occupée 49 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 101 | processeur 23 % d'un cœur | occupée 49 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 111 | processeur 23 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 121 | processeur 22 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 131 | processeur 20 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 141 | processeur 21 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 151 | processeur 22 % d'un cœur | occupée 50 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 161 | processeur 22 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 171 | processeur 21 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 181 | processeur 19 % d'un cœur | occupée 50 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 191 | processeur 24 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 201 | processeur 21 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 211 | processeur 22 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 221 | processeur 23 % d'un cœur | occupée 50 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 231 | processeur 21 % d'un cœur | occupée 49 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 241 | processeur 22 % d'un cœur | occupée 49 Mo, tas 33 Mo | image qui bouge : oui
+MESURE minute 251 | processeur 24 % d'un cœur | occupée 48 Mo, tas 34 Mo | image qui bouge : oui
+MESURE minute 261 | processeur 22 % d'un cœur | occupée 48 Mo, tas 33 Mo | image qui bouge : oui
+OK      aucun plantage pendant l'endurance
+OK      endurance terminée
+Processeur au pire : 24 % d'un cœur
