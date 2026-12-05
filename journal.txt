@@ -1,0 +1,15 @@
+=== Variante sansprojo ===
+Variante : sansprojo
+MESURE minute 0 | natif occupé 21 Mo (alloué 30) | java 12 Mo | total 39 Mo
+MESURE minute 5 | natif occupé 8 Mo (alloué 16) | java 11 Mo | total 26 Mo
+MESURE minute 10 | natif occupé 8 Mo (alloué 17) | java 11 Mo | total 26 Mo
+MESURE minute 15 | natif occupé 8 Mo (alloué 17) | java 12 Mo | total 27 Mo
+MESURE minute 20 | natif occupé 8 Mo (alloué 17) | java 11 Mo | total 26 Mo
+MESURE minute 25 | natif occupé 8 Mo (alloué 17) | java 11 Mo | total 27 Mo
+MESURE minute 30 | natif occupé 8 Mo (alloué 16) | java 11 Mo | total 27 Mo
+MESURE minute 35 | natif occupé 22 Mo (alloué 31) | java 12 Mo | total 43 Mo
+MESURE minute 40 | natif occupé 8 Mo (alloué 16) | java 11 Mo | total 27 Mo
+MESURE minute 45 | natif occupé 8 Mo (alloué 16) | java 11 Mo | total 27 Mo
+MESURE minute 50 | natif occupé 8 Mo (alloué 16) | java 11 Mo | total 28 Mo
+MESURE minute 55 | natif occupé 8 Mo (alloué 16) | java 11 Mo | total 28 Mo
+MESURE minute 60 | natif occupé 22 Mo (alloué 31) | java 12 Mo | total 42 Mo
