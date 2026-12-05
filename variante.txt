@@ -1,0 +1,14 @@
+Variante : surface
+MESURE minute 0 | natif occupé 28 Mo (alloué 31) | java 3 Mo | total 46 Mo
+MESURE minute 5 | natif occupé 27 Mo (alloué 31) | java 5 Mo | total 48 Mo
+MESURE minute 10 | natif occupé 27 Mo (alloué 31) | java 4 Mo | total 48 Mo
+MESURE minute 15 | natif occupé 28 Mo (alloué 31) | java 6 Mo | total 50 Mo
+MESURE minute 20 | natif occupé 27 Mo (alloué 31) | java 4 Mo | total 47 Mo
+MESURE minute 25 | natif occupé 27 Mo (alloué 31) | java 5 Mo | total 48 Mo
+MESURE minute 30 | natif occupé 27 Mo (alloué 31) | java 5 Mo | total 48 Mo
+MESURE minute 35 | natif occupé 28 Mo (alloué 31) | java 5 Mo | total 50 Mo
+MESURE minute 40 | natif occupé 27 Mo (alloué 31) | java 5 Mo | total 49 Mo
+MESURE minute 45 | natif occupé 27 Mo (alloué 31) | java 5 Mo | total 49 Mo
+MESURE minute 50 | natif occupé 27 Mo (alloué 31) | java 6 Mo | total 49 Mo
+MESURE minute 55 | natif occupé 27 Mo (alloué 31) | java 5 Mo | total 49 Mo
+MESURE minute 60 | natif occupé 28 Mo (alloué 32) | java 6 Mo | total 50 Mo
