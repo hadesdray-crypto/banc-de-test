@@ -15,6 +15,10 @@ if V == "repere":
     args += ["--ei", "essai_image", "0"]
 if V == "feu":
     args += ["--ei", "essai_image", "1"]
+if V == "logiciel":
+    args += ["--ei", "essai_presentation", "1"]
+if V == "surface":
+    args += ["--ei", "essai_presentation", "2"]
 adb("shell", "am", "force-stop", "fr.projo.arena")
 adb(*args)
 time.sleep(60)
