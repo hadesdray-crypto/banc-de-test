@@ -1,0 +1,33 @@
+=== Endurance ===
+Endurance : 4.5 h, horloge de l'appli avancée de 21 jours, appli n°3302
+MESURE minute 1 | processeur 8 % d'un cœur | occupée 31 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 11 | processeur 7 % d'un cœur | occupée 32 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 21 | processeur 7 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 31 | processeur 6 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 41 | processeur 6 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 51 | processeur 6 % d'un cœur | occupée 32 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 60 | processeur 7 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 71 | processeur 7 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 80 | processeur 6 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 90 | processeur 6 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 100 | processeur 7 % d'un cœur | occupée 35 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 110 | processeur 7 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 120 | processeur 7 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 130 | processeur 6 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 140 | processeur 7 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 150 | processeur 7 % d'un cœur | occupée 36 Mo, tas 29 Mo | image qui bouge : ?
+MESURE minute 160 | processeur 7 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 170 | processeur 6 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 180 | processeur 6 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 190 | processeur 7 % d'un cœur | occupée 35 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 200 | processeur 7 % d'un cœur | occupée 35 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 210 | processeur 7 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 220 | processeur 6 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 230 | processeur 6 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 240 | processeur 8 % d'un cœur | occupée 56 Mo, tas 50 Mo | image qui bouge : oui
+MESURE minute 250 | processeur 7 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 260 | processeur 6 % d'un cœur | occupée 34 Mo, tas 29 Mo | image qui bouge : oui
+MESURE minute 270 | processeur 6 % d'un cœur | occupée 33 Mo, tas 29 Mo | image qui bouge : oui
+OK      aucun plantage pendant l'endurance
+OK      endurance terminée
+Processeur au pire : 8 % d'un cœur
